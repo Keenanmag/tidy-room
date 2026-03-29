@@ -549,14 +549,16 @@ function makePDF(){
     cp(20);y=sh('Area-by-Area Overview',y);
     const lc=[null,[80,158,34],[186,117,23],[196,98,45],[176,48,48]];
     sks.forEach(k=>{
-      cp(9);const lv=D.lvl[k]||0;
-      f('normal',9,[24,24,22]);doc.text(k,M+3,y+5.5);
-      const bx=M+58,bw=col-63,bh=3.5,by=y+3.8;
+      cp(13);const lv=D.lvl[k]||0;
+      // Row: space name on left, rating label on right — both above the bar
+      f('normal',9,[24,24,22]);doc.text(k,M+3,y+5);
+      f('bold',8,lv?lc[lv]:[158,156,152]);
+      doc.text(lv?LVL_LBL[lv]:'Unrated',W-M-3,y+5,{align:'right'});
+      // Bar sits on its own line below the labels
+      const bx=M+3,bw=col-6,bh=3.5,by=y+7;
       doc.setFillColor(230,228,222);doc.roundedRect(bx,by,bw,bh,1,1,'F');
       if(lv){doc.setFillColor(...lc[lv]);doc.roundedRect(bx,by,bw*(lv/4),bh,1,1,'F');}
-      f('bold',8,lv?lc[lv]:[158,156,152]);
-      doc.text(lv?LVL_LBL[lv]:'Unrated',W-M-3,y+5.5,{align:'right'});
-      hl(y+8.5,[230,228,222]);y+=8.5;
+      hl(y+13,[230,228,222]);y+=13;
     });
     if(lvs.length){
       const av=parseFloat(avg);const ac2=av>=3?[176,48,48]:av>=2?[186,117,23]:[29,158,117];
